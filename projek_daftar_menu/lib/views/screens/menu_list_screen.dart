@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'menu_detail_screen.dart';
+import 'menu_form_screen.dart';
 
 class MenuItemDummy {
   final int? id;
@@ -45,6 +47,8 @@ class _MenuListScreenState extends State<MenuListScreen> {
     ),
   ];
 
+  int _nextId = 3;
+
   String _formatRupiah(int harga) {
     final str = harga.toString();
     final buffer = StringBuffer();
@@ -57,6 +61,73 @@ class _MenuListScreenState extends State<MenuListScreen> {
       }
     }
     return 'Rp ${buffer.toString().split('').reversed.join()}';
+  }
+
+  Future<void> _bukaFormTambah() async {
+    final hasil = await Navigator.push<MenuItemDummy>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const MenuFormScreen(),
+      ),
+    );
+
+    if (hasil != null && mounted) {
+      setState(() {
+        final newItem = MenuItemDummy(
+          id: hasil.id ?? _nextId++,
+          nama: hasil.nama,
+          kategori: hasil.kategori,
+          harga: hasil.harga,
+          tersedia: hasil.tersedia,
+          catatan: hasil.catatan,
+        );
+        _menus.add(newItem);
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Menambahkan "${hasil.nama}"')),
+      );
+    }
+  }
+
+  Future<void> _bukaDetail(int index) async {
+    final targetItem = _menus[index];
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MenuDetailScreen(item: targetItem),
+      ),
+    );
+
+    if (result == null || !mounted) return;
+
+    final action = result['action'];
+    final updatedItem = result['item'];
+
+    if (action == 'update' && updatedItem is MenuItemDummy) {
+      setState(() {
+        _menus[index] = MenuItemDummy(
+          id: targetItem.id,
+          nama: updatedItem.nama,
+          kategori: updatedItem.kategori,
+          harga: updatedItem.harga,
+          tersedia: updatedItem.tersedia,
+          catatan: updatedItem.catatan,
+        );
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Memperbarui "${updatedItem.nama}"')),
+      );
+    } else if (action == 'delete') {
+      setState(() {
+        _menus.removeAt(index);
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Menghapus "${targetItem.nama}"')),
+      );
+    }
   }
 
   @override
@@ -81,25 +152,18 @@ class _MenuListScreenState extends State<MenuListScreen> {
                       item.nama,
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    subtitle: Text('${item.kategori} • ${_formatRupiah(item.harga)}'),
+                    subtitle:
+                        Text('${item.kategori} • ${_formatRupiah(item.harga)}'),
                     trailing: Chip(
                       label: Text(item.tersedia ? 'Tersedia' : 'Habis'),
                     ),
-                    onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Pilih: ${item.nama}')),
-                      );
-                    },
+                    onTap: () => _bukaDetail(index),
                   ),
                 );
               },
             ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Buka halaman Form Tambah Menu')),
-          );
-        },
+        onPressed: _bukaFormTambah,
         child: const Icon(Icons.add),
       ),
     );
