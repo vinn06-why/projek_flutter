@@ -98,7 +98,7 @@ class _MenuFormScreenState extends State<MenuFormScreen> {
               ),
               const SizedBox(height: 14),
               DropdownButtonFormField<String>(
-                value: _selectedKategori,
+                initialValue: _selectedKategori,
                 decoration: const InputDecoration(
                   labelText: 'Kategori',
                   border: OutlineInputBorder(),

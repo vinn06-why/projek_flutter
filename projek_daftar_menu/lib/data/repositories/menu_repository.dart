@@ -1,4 +1,4 @@
-import '../../models/menu_item.dart';
+import 'package:projek_daftar_menu/models/menu_item.dart';
 
 /// Error yang dilempar repository. ViewModel cukup menangkap tipe ini
 /// dan menampilkan [message] sebagai state error.

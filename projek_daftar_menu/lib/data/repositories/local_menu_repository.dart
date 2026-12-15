@@ -1,6 +1,6 @@
-import '../../models/menu_item.dart';
-import '../datasources/menu_data_source.dart';
-import 'menu_repository.dart';
+import 'package:projek_daftar_menu/models/menu_item.dart';
+import 'package:projek_daftar_menu/data/datasources/menu_data_source.dart';
+import 'package:projek_daftar_menu/data/repositories/menu_repository.dart';
 
 /// Implementasi asli [MenuRepository]: menerjemahkan antara [MenuItem]
 /// dan baris Map dari [MenuDataSource].

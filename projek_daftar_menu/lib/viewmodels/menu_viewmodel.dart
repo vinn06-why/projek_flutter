@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import '../data/repositories/menu_repository.dart';
-import '../models/menu_item.dart';
+import 'package:projek_daftar_menu/data/repositories/menu_repository.dart';
+import 'package:projek_daftar_menu/models/menu_item.dart';
 
 class MenuViewModel extends ChangeNotifier {
   final MenuRepository _repository;
@@ -22,7 +22,7 @@ class MenuViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final data = await _repository.getMenus();
+      final data = await _repository.getAll();
       _menus = data;
       _errorMessage = null;
     } catch (e) {
@@ -46,8 +46,8 @@ class MenuViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await _repository.addMenu(item);
-      final updated = await _repository.getMenus();
+      await _repository.add(item);
+      final updated = await _repository.getAll();
       _menus = updated;
       _errorMessage = null;
       return true;
@@ -73,8 +73,8 @@ class MenuViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await _repository.updateMenu(item);
-      final updated = await _repository.getMenus();
+      await _repository.update(item);
+      final updated = await _repository.getAll();
       _menus = updated;
       _errorMessage = null;
       return true;
@@ -93,8 +93,8 @@ class MenuViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await _repository.deleteMenu(id);
-      final updated = await _repository.getMenus();
+      await _repository.delete(id);
+      final updated = await _repository.getAll();
       _menus = updated;
       _errorMessage = null;
     } catch (e) {
@@ -113,10 +113,10 @@ class MenuViewModel extends ChangeNotifier {
   }
 
   String? _validateMenu(MenuItem item) {
-    if (item.name.trim().isEmpty) {
+    if (item.nama.trim().isEmpty) {
       return 'Nama menu tidak boleh kosong.';
     }
-    if (item.price <= 0) {
+    if (item.harga <= 0) {
       return 'Harga menu harus lebih dari 0.';
     }
     return null;

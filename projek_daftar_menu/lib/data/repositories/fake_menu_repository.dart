@@ -11,7 +11,10 @@ class FakeMenuRepository implements MenuRepository {
   final List<MenuItem> _items = [];
   int _nextId = 1;
 
-  FakeMenuRepository({List<MenuItem> initial = const [], this.shouldFail = false}) {
+  FakeMenuRepository({
+    List<MenuItem> initial = const [],
+    this.shouldFail = false,
+  }) {
     for (final item in initial) {
       _items.add(item.copyWith(id: _nextId++));
     }
