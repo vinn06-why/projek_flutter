@@ -1,18 +1,14 @@
 import '../../models/menu_item.dart';
 import 'menu_repository.dart';
 
-/// Repository palsu (data di memori) untuk dipakai Peran 2 dan Peran 3
-/// saat development dan test, sebelum repository asli siap.
 class FakeMenuRepository implements MenuRepository {
-  /// Kalau true, setiap method melempar [RepositoryException].
-  /// Berguna untuk menguji state error di ViewModel.
-  bool shouldFail;
+  bool shouldFail; // error atau tdk
 
-  final List<MenuItem> _items = [];
+  final List<MenuItem> _items = []; //menyimpan data sementara
   int _nextId = 1;
 
   FakeMenuRepository({
-    List<MenuItem> initial = const [],
+    List<MenuItem> initial = const [], // data awal
     this.shouldFail = false,
   }) {
     for (final item in initial) {
@@ -20,18 +16,21 @@ class FakeMenuRepository implements MenuRepository {
     }
   }
 
+  // memeriksa apakah harus error
   void _checkFail() {
     if (shouldFail) {
       throw const RepositoryException('Fake repository error');
     }
   }
 
+  // getAll
   @override
   Future<List<MenuItem>> getAll() async {
     _checkFail();
-    return _items.reversed.toList(); // terbaru di atas, sama seperti yang asli
+    return _items.reversed.toList();
   }
 
+  // getById
   @override
   Future<MenuItem?> getById(int id) async {
     _checkFail();
@@ -41,6 +40,7 @@ class FakeMenuRepository implements MenuRepository {
     return null;
   }
 
+  // add
   @override
   Future<MenuItem> add(MenuItem item) async {
     _checkFail();
@@ -49,6 +49,7 @@ class FakeMenuRepository implements MenuRepository {
     return saved;
   }
 
+  // update
   @override
   Future<void> update(MenuItem item) async {
     _checkFail();
@@ -59,6 +60,7 @@ class FakeMenuRepository implements MenuRepository {
     _items[index] = item;
   }
 
+  // delete
   @override
   Future<void> delete(int id) async {
     _checkFail();

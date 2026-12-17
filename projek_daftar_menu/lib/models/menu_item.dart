@@ -1,8 +1,4 @@
-/// Model satu item menu (makanan / minuman / camilan).
-///
-/// Dipakai oleh semua lapisan, tapi hanya Peran 1 yang mengubah isinya.
 class MenuItem {
-  /// `null` artinya item belum disimpan (id dibuat oleh database).
   final int? id;
   final String nama;
   final String kategori;
@@ -19,6 +15,7 @@ class MenuItem {
     this.catatan = '',
   });
 
+  // membuat objek baru dari objek lama dgn bbrp prbubhn
   MenuItem copyWith({
     int? id,
     String? nama,
@@ -37,8 +34,7 @@ class MenuItem {
     );
   }
 
-  /// Dari baris database ke objek. SQLite tidak punya tipe bool,
-  /// jadi `tersedia` disimpan sebagai 1 / 0.
+  //Map menjadi objek
   factory MenuItem.fromMap(Map<String, Object?> map) {
     return MenuItem(
       id: map['id'] as int?,
@@ -50,11 +46,10 @@ class MenuItem {
     );
   }
 
-  /// Dari objek ke baris database. `id` tidak disertakan kalau masih null
-  /// supaya SQLite membuat id otomatis (AUTOINCREMENT).
+  // MenuItem menjadi Map
   Map<String, Object?> toMap() {
     return {
-      if (id != null) 'id': id,
+      if (id != null) 'id': id, // id hanya dimasukkan kalau tidak null
       'nama': nama,
       'kategori': kategori,
       'harga': harga,
@@ -63,6 +58,7 @@ class MenuItem {
     };
   }
 
+  // untuk membandingkan dua menu, nilainya sama atau tiak
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -71,12 +67,14 @@ class MenuItem {
           other.nama == nama &&
           other.kategori == kategori &&
           other.harga == harga &&
-          other.tersedia == tersedia &&
+          other.tersedia == tersedia && //membandingkan nilai
           other.catatan == catatan;
 
+  // untuk membuat hash code dari menu item
   @override
   int get hashCode => Object.hash(id, nama, kategori, harga, tersedia, catatan);
 
+  // untuk menampilkan menu item dalam bentuk string
   @override
   String toString() =>
       'MenuItem(id: $id, nama: $nama, kategori: $kategori, harga: $harga, '

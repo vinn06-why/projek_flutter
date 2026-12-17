@@ -5,17 +5,18 @@ import 'package:projek_daftar_menu/models/menu_item.dart';
 
 import '../helpers/fake_menu_data_source.dart';
 
-void main() {
+void main() { // pengujian
   late FakeMenuDataSource dataSource;
   late LocalMenuRepository repository;
 
+  // data contoh
   const nasiGoreng = MenuItem(
     nama: 'Nasi Goreng',
     kategori: 'Makanan',
     harga: 15000,
     catatan: 'Pedas sedang',
   );
-  const esTeh = MenuItem(
+  const esTeh = MenuItem( // dijalankan sblm test
     nama: 'Es Teh',
     kategori: 'Minuman',
     harga: 5000,

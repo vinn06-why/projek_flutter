@@ -1,18 +1,11 @@
-/// Kontrak akses mentah ke penyimpanan (baris tabel dalam bentuk Map).
-///
-/// Dipisah dari repository supaya repository bisa di-unit-test memakai
-/// data source palsu tanpa membuka database sungguhan.
 abstract class MenuDataSource {
-  Future<List<Map<String, Object?>>> queryAll();
+  Future<List<Map<String, Object?>>> queryAll(); // mengambil smw data
 
-  Future<Map<String, Object?>?> queryById(int id);
+  Future<Map<String, Object?>?> queryById(int id); // mengambil data berdasar id
 
-  /// Mengembalikan id baris yang baru dibuat.
-  Future<int> insert(Map<String, Object?> row);
+  Future<int> insert(Map<String, Object?> row); // menambahkan data baru
 
-  /// Mengembalikan jumlah baris yang berubah (0 = id tidak ditemukan).
-  Future<int> update(int id, Map<String, Object?> row);
+  Future<int> update(int id, Map<String, Object?> row); // memperbarui data yg sdh ada
 
-  /// Mengembalikan jumlah baris yang terhapus (0 = id tidak ditemukan).
-  Future<int> delete(int id);
+  Future<int> delete(int id); // menghapus data 
 }
