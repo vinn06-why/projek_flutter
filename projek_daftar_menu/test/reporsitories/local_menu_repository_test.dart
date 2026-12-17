@@ -16,14 +16,14 @@ void main() { // pengujian
     harga: 15000,
     catatan: 'Pedas sedang',
   );
-  const esTeh = MenuItem( // dijalankan sblm test
+  const esTeh = MenuItem( 
     nama: 'Es Teh',
     kategori: 'Minuman',
     harga: 5000,
     tersedia: false,
   );
 
-  setUp(() {
+  setUp(() { // dijalankan sblm tiap test
     dataSource = FakeMenuDataSource();
     repository = LocalMenuRepository(dataSource);
   });
@@ -44,7 +44,7 @@ void main() { // pengujian
     });
   });
 
-  group('add', () {
+  group('add', () { // fungsi nambah menu
     test('mengembalikan item dengan id baru dan menyimpannya', () async {
       final saved = await repository.add(nasiGoreng);
 
